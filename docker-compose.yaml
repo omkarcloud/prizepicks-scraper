@@ -1,0 +1,12 @@
+services:
+  prizepicks-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # PrizePicks serves the United States only and refuses an address after about
+      # 20 player calls, so set this to a rotating US residential proxy. From a US home
+      # connection the boards, the leagues and the schedule work without one.
+      # - PRIZEPICKS_PROXY=http://user:pass@host:port
